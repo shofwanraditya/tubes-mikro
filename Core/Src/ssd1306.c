@@ -113,11 +113,11 @@ void SSD1306_Clear(void) {
 }
 
 void SSD1306_UpdateScreen(void) {
-    SSD1306_WriteCommand(0x21); // Column address
+    SSD1306_WriteCommand(0x21); // kolom address
     SSD1306_WriteCommand(0);
     SSD1306_WriteCommand(SSD1306_WIDTH - 1);
 
-    SSD1306_WriteCommand(0x22); // Page address
+    SSD1306_WriteCommand(0x22); // halaman address
     SSD1306_WriteCommand(0);
     SSD1306_WriteCommand((SSD1306_HEIGHT / 8) - 1);
 

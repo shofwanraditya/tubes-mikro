@@ -239,7 +239,7 @@ void Snake_Update(void) {
         }
     }
 
-    /* Cek apakah makan makanan */
+    /* Cek apakah ularnya makan */
     bool ate_food = (new_head.x == food.x && new_head.y == food.y);
 
     if (ate_food) {
@@ -284,7 +284,7 @@ void Snake_Render(void) {
     snprintf(buf, sizeof(buf), "HI:%u", high_score);
     SSD1306_DrawString(78, 2, buf, true);
 
-    /* Bingkai Arena Permainan */
+    /* Bingkai arena games */
     SSD1306_DrawRect(0, ARENA_Y_OFFSET, 128, 64 - ARENA_Y_OFFSET, true);
 
     if (game_state == STATE_GAMEOVER) {
@@ -477,16 +477,16 @@ static void MX_GPIO_Init(void)
   __HAL_RCC_GPIOA_CLK_ENABLE();
   __HAL_RCC_GPIOB_CLK_ENABLE();
 
-  /*Configure GPIO pin Output Level */
+  /*konfigurasi GPIO pin Output Level */
   HAL_GPIO_WritePin(GPIOA, GPIO_PIN_8, GPIO_PIN_RESET);
 
-  /*Configure GPIO pins : PB12 PB13 PB14 PB15 */
+  /*konfigurasi GPIO pins : PB12 PB13 PB14 PB15 */
   GPIO_InitStruct.Pin = GPIO_PIN_12|GPIO_PIN_13|GPIO_PIN_14|GPIO_PIN_15;
   GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
   GPIO_InitStruct.Pull = GPIO_PULLUP;
   HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
 
-  /*Configure GPIO pin : PA8 */
+  /*konfigurasi GPIO pin : PA8 */
   GPIO_InitStruct.Pin = GPIO_PIN_8;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
